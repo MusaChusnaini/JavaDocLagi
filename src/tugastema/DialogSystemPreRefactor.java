@@ -4,71 +4,25 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class DialogSystemPreRefactor {
-
     public static void main(String[] args) {
+        ArrayList<Dialogue> dialogues = new ArrayList<>();
+        DialogueManager dialogueManager = new DialogueManager(dialogues);
+        Character char1 = new Character("Atma");
+        Character char2 = new Character("Rusdi");
 
+        dialogueManager.AddNormalDialogue(char1,"Assalamualaikum, minna-san.");
+        dialogueManager.AddNormalDialogue(char2,"Waalaikumsalam, halo bung.");
+        dialogueManager.AddNormalDialogue(char1,"Antum sudah sholat jum'at kah?");
+        dialogueManager.AddNormalDialogue(char2,"Malas");
+        dialogueManager.AddNormalDialogue(char1,"Hanya mengingatkan🔪");
+        dialogueManager.AddNormalDialogue(char2,"Infokan masjid terdekat.");
 
-        class DialogueManager{
-            public ArrayList<Dialog> dialogArrayList = new ArrayList<>();
-            public void AddDialogue(String name, String dialogString){
-                Dialog dialog = new Dialog(name,dialogString);
-                dialogArrayList.add(dialog);
-
-            }
-            public void ShowDialogue(int index){
-                Dialog cDialogue = new Dialog(dialogArrayList.get(index).name,dialogArrayList.get(index).dialogue);
-                System.out.print( cDialogue.name+ " : "+cDialogue.dialogue);
-            }
-
-            class Choice{
-                public String dialogAnswer;
-                public int jumpTo;
-
-                public Choice(String dialogAnswer, int jumpTo) {
-                    this.dialogAnswer = dialogAnswer;
-                    this.jumpTo = jumpTo;
-                }
-            }
-
-
-            class Dialog{
-                public String name, dialogue;
-                public int jumpTo;
-                public Dialog(String name, String dialogue) {
-                    this.name = name;
-                    this.dialogue = dialogue;
-                }
-                /***
-                 * Dialogue Class
-                 * @param  name Nama Pembicara
-                 * @param dialogue DialoguePembicara
-                 **/
-                public Dialog(String name, String dialogue,int jumpTo) {
-                    this.name = name;
-                    this.dialogue = dialogue;
-                    this.jumpTo = jumpTo;
-                }
-            }
-        }
-
-        int indexDialogue = 0;
-        DialogueManager dialogueManager = new DialogueManager();
         Scanner myScanner = new Scanner(System.in);
 
-        // inisialisasi isi chat
-        dialogueManager.AddDialogue("Kaoruko","Akhirnya kita bertemu.");
-        dialogueManager.AddDialogue("Kaoruko","Rintarou-kun.");
-        dialogueManager.AddDialogue("Rintaro","Waguri-san..?");
-        dialogueManager.AddDialogue("Narator","Dan mereka pun hidup bahagia selamanya.");
-
-
         do {
-            dialogueManager.ShowDialogue(indexDialogue);
-            myScanner.nextLine();
-            indexDialogue++;
-
-        }while (indexDialogue < dialogueManager.dialogArrayList.size());
-
+            dialogueManager.ShowDialogue();
+            dialogueManager.ReceiveInput(myScanner);
+        }while (dialogueManager.currentIndex<dialogues.size());
 
     }
 }

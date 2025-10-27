@@ -11,6 +11,10 @@ public class SistemNotaMakanan {
         public int harga;
     }
 
+    public static float persen(int nilai){
+        return nilai / 100;
+    }
+
     public static ArrayList<Menu> listMenu = new ArrayList<Menu>();
 
     public static void AddMenu(String menuName,int price){
@@ -20,16 +24,20 @@ public class SistemNotaMakanan {
 
     public static void PrintNota(int tunai){
         System.out.println("--Nota Pembelian Restoran Il vento d'oro--");
-        int total = 0;
+        int finaltotal = 0;
+        int total  =0 ;
         for (Menu menu : listMenu){
             total += menu.harga;
+
             System.out.println(menu.namaMenu + ", Harga :" + menu.harga + ".");
         }
+        finaltotal = total - (total * (20 / 100));
 
-        System.out.println("Total Pembayaran : "+total);
+
+        System.out.println("Total Pembayaran : "+finaltotal);
         System.out.println("Tunai : " + tunai);
-        if(tunai >= total){
-            tunai -= total;
+        if(tunai >= finaltotal){
+            tunai -= finaltotal;
         }else {
             System.out.println("Total tagihan tidak dapat dibayar");
         }
